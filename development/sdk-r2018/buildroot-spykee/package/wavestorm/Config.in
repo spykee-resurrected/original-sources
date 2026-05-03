@@ -1,0 +1,38 @@
+config BR2_PACKAGE_WAVESTORM
+	bool "Wavestorm"
+	default y
+	select BR2_PACKAGE_WS_SCRIPTS
+	select BR2_PACKAGE_WS_VERSION
+	select BR2_PACKAGE_WS_ROBOT
+	select BR2_PACKAGE_WS_MODULES
+	select BR2_PACKAGE_WS_SPYKEE
+	select BR2_PACKAGE_QUICKBOOT
+
+config BR2_PACKAGE_WS_SPYKEE
+        bool "Wavestorm misc. tools"
+        default y
+
+config BR2_PACKAGE_WS_SCRIPTS
+        bool "Wavestorm Scripts"
+        default y
+
+config BR2_PACKAGE_WS_VERSION
+	bool "WaveStorm Version"
+	default y
+
+config BR2_PACKAGE_WS_ROBOT
+	bool "WaveStorm Robot"
+	default y
+
+config BR2_PACKAGE_WS_MODULES
+        bool "External Kernel Modules"
+        default y
+
+config BR2_PACKAGE_QUICKBOOT
+        bool "Quickboot for standby"
+        default y
+
+config BR2_WAVESTORM_DEBUG
+	bool "DEBUG flag for various packages"
+	default n
+

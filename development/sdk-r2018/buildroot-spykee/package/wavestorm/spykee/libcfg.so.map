@@ -1,0 +1,20 @@
+{
+  global: 
+    cfg_commit;
+    cfg_init;
+    cfg_set;
+    cfg_rm;
+    cfg_get;
+    cfg_dump;
+    cfg_default;
+    cfg_check;
+    cfg_static_get;
+    cfg_static_rm;
+    cfg_static_set;
+    cfg_static_try_update;
+    cfg_set_mac;
+    cfg_get_mac;
+    cfg_static_show;
+  local: *;
+};
+

@@ -1,0 +1,6 @@
+{
+  global: 
+    flash;
+  local: *;
+};
+

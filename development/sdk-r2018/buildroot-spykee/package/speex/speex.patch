@@ -1,0 +1,14 @@
+diff -Nru speex-1.2beta2/Makefile.in speex-1.2beta2.new/Makefile.in
+--- speex-1.2beta2/Makefile.in	2007-05-17 16:59:23.000000000 +0200
++++ speex-1.2beta2.new/Makefile.in	2007-11-12 18:33:25.000000000 +0100
+@@ -199,8 +199,8 @@
+ EXTRA_DIST = Speex.spec Speex.spec.in Speex.kdevelop speex.m4 speex.pc.in README.blackfin README.symbian README.TI-DSP
+ 
+ #Fools KDevelop into including all files
+-SUBDIRS = libspeex include @src@ doc win32 symbian ti
+-DIST_SUBDIRS = libspeex include src doc win32 symbian ti
++SUBDIRS = libspeex include #@src@ doc win32 symbian ti
++DIST_SUBDIRS = libspeex include #src doc win32 symbian ti
+ all: config.h
+ 	$(MAKE) $(AM_MAKEFLAGS) all-recursive
+ 

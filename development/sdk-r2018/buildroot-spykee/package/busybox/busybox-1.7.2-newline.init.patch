@@ -1,0 +1,12 @@
+diff -Nru busybox-1.7.2/init/init.c busybox-1.7.2.new/init/init.c
+--- busybox-1.7.2/init/init.c	2007-09-03 13:48:54.000000000 +0200
++++ busybox-1.7.2.new/init/init.c	2008-01-30 17:35:25.000000000 +0100
+@@ -461,7 +461,7 @@
+ #ifdef CUSTOMIZED_BANNER
+ #include CUSTOMIZED_BANNER
+ #endif
+-			"\nPlease press Enter to activate this console. ";
++			"\nPlease press Enter to activate this console.\n";
+ 		char c;
+ 		/*
+ 		 * Save memory by not exec-ing anything large (like a shell)

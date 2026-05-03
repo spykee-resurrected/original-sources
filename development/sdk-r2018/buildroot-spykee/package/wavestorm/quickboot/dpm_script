@@ -1,0 +1,59 @@
+#!/bin/sh
+# The below command needs to be given if the mount is not done already
+#mount -t sysfs sysfs /sys
+
+echo terminate > /sys/dpm/control
+echo init      > /sys/dpm/control
+
+echo create 106M  106 0  > /sys/dpm/op/control
+echo create 5p5M  5.5 0 > /sys/dpm/op/control
+echo create 22M   22 0 > /sys/dpm/op/control
+echo create 44M   44 0 > /sys/dpm/op/control
+echo create 64M   64 0 > /sys/dpm/op/control
+echo create 80M   80 0 > /sys/dpm/op/control
+echo create 128M  128 0 > /sys/dpm/op/control
+echo create 160M  160 0 > /sys/dpm/op/control
+echo create 176M  176 0 > /sys/dpm/op/control
+echo create 200M  200 0 > /sys/dpm/op/control
+echo create 11M   11 0 > /sys/dpm/op/control
+
+
+# List of operating states
+#   0 - idle-task - DPM_IDLE_TASK_STATE
+#   1 - idle      - DPM_IDLE_STATE
+#   2 - sleep     - DPM_SLEEP_STATE
+#   3 - task-4
+#   4 - task-3
+#   5 - task-2
+#   6 - task-1
+#   7 - task       - DPM_TASK_STATE  (Default state)
+#   8 - task + 1
+#   9 - task + 2
+#   10 - task + 3
+#   11 - task + 4
+
+#  Below echo is only for demonstrative purposes only. It sets a desired operating state to a specific process with a
+#  process ID 
+#echo set_task_state 1023 7 > /sys/dpm/taskstate/control
+
+
+
+#POWER_SAVE below is a policy which has 12 entries corresponding to the 12 operating states above.The order
+# of the entries corresponds to the order of the operating states listed above.Each entry consists of an operating point
+# which is also defined above. When a process has any of the operating state above the DPM framework will set the
+# system to operate at the assigned operating point. Also the way to set the operating state of a process or the thread
+# is by giving the  command "echo set_task_state pid operating_state > /sys/dpm/taskstate/control" from the shell. The pid 
+# is the process id and the operating_state is a number form 0 to 11 corresponding to the operating states listed above.An
+# example of the echo command to set the operating state of a preocess is given above.    
+
+# Im the below policy DPM_TASK_STATE (index 7) is set to 106M, rest all of the 10 states are set to 5p5M
+
+echo "Creating policy for a D0 board"
+echo create POWER-SAVE \
+        44M    44M    176M          \
+        176M   176M   176M    176M   \
+        176M                           \
+        176M    176M    176M    176M   > /sys/dpm/policy/control
+
+echo set POWER-SAVE > /sys/dpm/policy/control
+

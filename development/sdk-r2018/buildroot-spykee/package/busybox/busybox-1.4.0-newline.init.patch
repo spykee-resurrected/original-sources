@@ -1,0 +1,12 @@
+diff -Nru busybox-1.4.0.orig/init/init.c busybox-1.4.0/init/init.c
+--- busybox-1.4.0.orig/init/init.c	2007-01-19 22:23:11.000000000 +0100
++++ busybox-1.4.0/init/init.c	2007-09-03 22:32:54.000000000 +0200
+@@ -388,7 +388,7 @@
+ #ifdef CUSTOMIZED_BANNER
+ #include CUSTOMIZED_BANNER
+ #endif
+-		"\nPlease press Enter to activate this console. ";
++		"\nPlease press Enter to activate this console.\n";
+ 
+ 	/* Block sigchild while forking.  */
+ 	sigemptyset(&nmask);

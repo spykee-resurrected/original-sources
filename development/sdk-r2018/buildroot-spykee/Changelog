@@ -1,0 +1,76 @@
+1.0.27
+* add 8051 temperature sensor, not accurate
+* handle bad wifi configuration
+* increase battery time off on the charging station to 1 week
+1.0.26
+* add timer to battery recharge
+1.0.25
+* motor speed modulated by voltage level
+* battery level calculation averaged when using the motors
+* charging battery calculation reverted to original behaviour
+* fix spurious on_base messages
+* decrease update time for battery level
+1.0.24
+. fix one nattrav bug
+1.0.23
+* improve wifi scanning in infrastructure mode
+* really fix the sound when switching wifi network
+* new nattrav servers
+* fix serial number display in console
+* add battery off case
+1.0.22
+* fix the case of some batteries not being charged when they were too
+discharged
+* fix a case where the leds wouldn't go off when charging
+* fix the wifi sound when we switch network when the console is connected
+1.0.21
+* direct remote connection
+* more autoparking fixes
+1.0.20
+revert to 1.0.15 version autoparking
+1.0.19
+* 'calibration' for motor and autoparking
+1.0.17
+* make motor min configurable and set default to 135
+1.0.16
+* fix wifi sounds in adhoc mode
+* add minimum motor speed
+* catch one more case of stuck autoparking
+1.0.15
+* Remove batt & base voltage from self test
+1.0.14
+* Reenable remote connection
+* update remote connection code
+* fix spurious wifi sounds (eg during wifi network enumeration)
+1.0.13
+* modification of the sound effects mentioning in the release note of 1.0.10:
+ . 3 bips when the robot connects to an infrastructure wifi network,
+ . 2 bips when robot in adhoc mode
+ . 4 bips when reset
+ . 1 bip when the user switches the wifi network by pressing shortly the reset button
+1.0.12
+* new behavior concerning the wifi connection of the robot in case of AP
+failure:
+ . adhoc mode: nothing happens
+ . only one infrastructure network configured: tries to reconnect to it
+ . more than one infrastructure network: tries to reconnect to all of them
+In all cases, press the reset button for a short time will switch to the next
+network (same behaviour as before).
+This is to prevent unexpected network change due to transient failure.
+1.0.10
+* new sound effects:
+ . sample 1 when the robot connects to an infrastructure wifi network,
+ . sample 2 when robot in adhoc mode
+ . sample 3 when reset
+ . sample 4 when the user switches the wifi network by pressing shortly the reset button
+1.0.9
+* LEDs off when recharging
+1.0.7
+* Correction of the bug related to the autoparking
+1.0.6
+* Correction of the bug that prevents from automatically switching the WiFi network when no DHCP or bad WEP key
+* Correction of the bug of the 1rst FX sound
+1.0.5
+* new information sent by the robot to the PC software: MAC address, IP address, log
+* new configuration in order to lower the video resolution (QVGA -> QQVGA) for remote connection with low bandwidth
+* correction of minor bugs

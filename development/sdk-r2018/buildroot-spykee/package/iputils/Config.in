@@ -1,0 +1,5 @@
+config BR2_PACKAGE_IPUTILS
+	bool "iputils, ping"
+	default n
+	help
+	  fully featured ping

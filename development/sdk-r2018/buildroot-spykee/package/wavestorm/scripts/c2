@@ -1,0 +1,68 @@
+#!/bin/sh
+# $Id: c2 1655 2008-01-03 10:09:27Z bagland $
+
+if [ $# != 1 -a $# != 2 ] ; then
+    echo "C2: usage: c2 [get_id|need_update|do_update|reset|upgrade firmware]"
+    exit 1
+fi
+
+echo 1 > /sys/class/c2port/c2port0/access
+
+if [ $? != 0 ] ; then
+    echo "C2: Cannot acces c2 interface"
+    exit 1
+fi
+
+case $1 in
+    get_id)
+		dev_id=$(cat /sys/class/c2port/c2port0/dev_id)
+		rev_id=$(cat /sys/class/c2port/c2port0/rev_id)
+		echo ${dev_id}.${rev_id}
+	;;
+    need_update)
+		echo 1 > /sys/class/c2port/c2port0/flash_access
+		hash_332=$(md5sum /sys/class/c2port/c2port0/flash_data |cut -f 1 -d ' ')
+		hash_flash=$(md5sum /etc/332.img | cut -f 1 -d ' ')
+		if [ "$hash_332" != "$hash_flash" ] ; then
+		    echo "C2: yes"
+		else
+		    echo "C2: no"
+		fi
+		echo 0 > /sys/class/c2port/c2port0/flash_access
+	;;
+    do_update)
+		echo 1 > /sys/class/c2port/c2port0/flash_access
+		hash_332=$(md5sum /sys/class/c2port/c2port0/flash_data |cut -f 1 -d ' ')
+		hash_flash=$(md5sum /etc/332.img | cut -f 1 -d ' ')
+		if [ "$hash_332" != "$hash_flash" ] ; then
+		    echo "C2: now flashing"
+		    echo 1 > /sys/class/c2port/c2port0/flash_erase
+		    cat /etc/332.img > /sys/class/c2port/c2port0/flash_data
+		else
+		    echo "C2: already at the same version"
+		    fi
+		echo 1 > /sys/class/c2port/c2port0/reset
+		echo 0 > /sys/class/c2port/c2port0/flash_access
+	;;
+    upgrade)
+	    if [ $# != 2 -o ! -f "$2" ] ; then
+	        echo "C2: usage: c2 upgrade firmware"
+	        echo 0 > /sys/class/c2port/c2port0/access
+	        exit 1
+		fi
+		echo 1 > /sys/class/c2port/c2port0/flash_access
+	    echo 1 > /sys/class/c2port/c2port0/flash_erase
+	    cat "$2" > /sys/class/c2port/c2port0/flash_data
+		echo 1 > /sys/class/c2port/c2port0/reset
+		echo 0 > /sys/class/c2port/c2port0/flash_access
+	;;	
+	reset)
+		echo 1 > /sys/class/c2port/c2port0/reset
+	;;
+    *)
+		echo "C2: Unknow command $1"
+		echo "C2: usage: c2 [get_id|need_update|do_update|reset]"
+	;;
+esac
+
+echo 0 > /sys/class/c2port/c2port0/access

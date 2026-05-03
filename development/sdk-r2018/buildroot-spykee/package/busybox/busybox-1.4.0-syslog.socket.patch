@@ -1,0 +1,28 @@
+diff -Nru busybox-1.4.0.orig/include/libbb.h busybox-1.4.0/include/libbb.h
+--- busybox-1.4.0.orig/include/libbb.h	2007-01-19 22:23:10.000000000 +0100
++++ busybox-1.4.0/include/libbb.h	2007-08-31 19:07:15.000000000 +0200
+@@ -770,6 +770,9 @@
+ #define CURRENT_TTY "/dev/tty"
+ #define CONSOLE_DEV "/dev/console"
+ 
++/* syslog socket for ro /dev */
++#define PATH_SYSLOG_SOCKET "/tmp/syslog.socket"
++
+ 
+ #ifndef RB_POWER_OFF
+ /* Stop system and switch power off if possible.  */
+diff -Nru busybox-1.4.0.orig/sysklogd/syslogd.c busybox-1.4.0/sysklogd/syslogd.c
+--- busybox-1.4.0.orig/sysklogd/syslogd.c	2007-01-19 22:23:02.000000000 +0100
++++ busybox-1.4.0/sysklogd/syslogd.c	2007-08-31 19:06:03.000000000 +0200
+@@ -480,9 +480,9 @@
+ 	signal(SIGALRM, do_mark);
+ 	alarm(markInterval);
+ 
+-	dev_log_name = xmalloc_realpath(_PATH_LOG);
++	dev_log_name = xmalloc_realpath(PATH_SYSLOG_SOCKET);
+ 	if (!dev_log_name)
+-		dev_log_name = _PATH_LOG;
++		dev_log_name = PATH_SYSLOG_SOCKET;
+ 
+ 	/* Unlink old /dev/log (or object it points to) */
+ 	unlink(dev_log_name);

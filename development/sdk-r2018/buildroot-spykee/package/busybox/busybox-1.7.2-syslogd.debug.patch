@@ -1,0 +1,406 @@
+diff -Nru busybox-1.7.2.orig/.cdtproject busybox-1.7.2/.cdtproject
+--- busybox-1.7.2.orig/.cdtproject	1970-01-01 01:00:00.000000000 +0100
++++ busybox-1.7.2/.cdtproject	2007-10-23 10:17:45.000000000 +0200
+@@ -0,0 +1,55 @@
++<?xml version="1.0"?>
++<?eclipse-cdt version="2.0"?>
++<cdtproject id="org.eclipse.cdt.make.core.make">
++  <extension point="org.eclipse.cdt.core.BinaryParser" id="org.eclipse.cdt.core.ELF"/>
++  <data>
++    <item id="scannerConfiguration">
++      <autodiscovery enabled="true" selectedProfileId="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile" problemReportingEnabled="true"/>
++      <profile id="org.eclipse.cdt.make.core.GCCStandardMakePerProjectProfile">
++        <buildOutputProvider>
++          <openAction enabled="true" filePath=""/>
++          <parser enabled="true"/>
++        </buildOutputProvider>
++        <scannerInfoProvider id="specsFile">
++          <runAction useDefault="true" command="gcc" arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}"/>
++          <parser enabled="true"/>
++        </scannerInfoProvider>
++      </profile>
++      <profile id="org.eclipse.cdt.make.core.GCCStandardMakePerFileProfile">
++        <buildOutputProvider>
++          <openAction enabled="false" filePath=""/>
++          <parser enabled="true"/>
++        </buildOutputProvider>
++        <scannerInfoProvider id="makefileGenerator">
++          <runAction useDefault="true" command="make" arguments="-f ${project_name}_scd.mk"/>
++          <parser enabled="false"/>
++        </scannerInfoProvider>
++      </profile>
++      <profile id="org.eclipse.cdt.managedbuilder.core.GCCManagedMakePerProjectProfile">
++        <buildOutputProvider>
++          <openAction enabled="false" filePath=""/>
++          <parser enabled="true"/>
++        </buildOutputProvider>
++        <scannerInfoProvider id="specsFile">
++          <runAction useDefault="true" command="gcc" arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}"/>
++          <parser enabled="false"/>
++        </scannerInfoProvider>
++      </profile>
++      <profile id="org.eclipse.cdt.managedbuilder.core.GCCWinManagedMakePerProjectProfile">
++        <buildOutputProvider>
++          <openAction enabled="false" filePath=""/>
++          <parser enabled="true"/>
++        </buildOutputProvider>
++        <scannerInfoProvider id="specsFile">
++          <runAction useDefault="true" command="gcc" arguments="-E -P -v -dD ${plugin_state_location}/${specs_file}"/>
++          <parser enabled="false"/>
++        </scannerInfoProvider>
++      </profile>
++    </item>
++    <item id="org.eclipse.cdt.core.pathentry">
++      <pathentry kind="src" path=""/>
++      <pathentry kind="out" path=""/>
++      <pathentry kind="con" path="org.eclipse.cdt.make.core.DISCOVERED_SCANNER_INFO"/>
++    </item>
++  </data>
++</cdtproject>
+\ No newline at end of file
+diff -Nru busybox-1.7.2.orig/.project busybox-1.7.2/.project
+--- busybox-1.7.2.orig/.project	1970-01-01 01:00:00.000000000 +0100
++++ busybox-1.7.2/.project	2007-10-23 10:17:44.000000000 +0200
+@@ -0,0 +1,81 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<projectDescription>
++	<name>busybox-1.7.2</name>
++	<comment></comment>
++	<projects>
++	</projects>
++	<buildSpec>
++		<buildCommand>
++			<name>org.eclipse.cdt.make.core.makeBuilder</name>
++			<triggers>clean,full,incremental,</triggers>
++			<arguments>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.stopOnError</key>
++					<value>false</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.build.target.auto</key>
++					<value>all</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.build.command</key>
++					<value>make</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.enableAutoBuild</key>
++					<value>false</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.append_environment</key>
++					<value>true</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.useDefaultBuildCmd</key>
++					<value>true</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.build.target.clean</key>
++					<value>clean</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.build.arguments</key>
++					<value></value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.enableCleanBuild</key>
++					<value>true</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.build.target.inc</key>
++					<value>all</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.enabledIncrementalBuild</key>
++					<value>true</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.core.errorOutputParser</key>
++					<value>org.eclipse.cdt.core.MakeErrorParser;org.eclipse.cdt.core.GCCErrorParser;org.eclipse.cdt.core.GASErrorParser;org.eclipse.cdt.core.GLDErrorParser;org.eclipse.cdt.core.VCErrorParser;</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.enableFullBuild</key>
++					<value>true</value>
++				</dictionary>
++				<dictionary>
++					<key>org.eclipse.cdt.make.core.environment</key>
++					<value></value>
++				</dictionary>
++			</arguments>
++		</buildCommand>
++		<buildCommand>
++			<name>org.eclipse.cdt.make.core.ScannerConfigBuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++	</buildSpec>
++	<natures>
++		<nature>org.eclipse.cdt.core.cnature</nature>
++		<nature>org.eclipse.cdt.make.core.makeNature</nature>
++		<nature>org.eclipse.cdt.make.core.ScannerConfigNature</nature>
++	</natures>
++</projectDescription>
+diff -Nru busybox-1.7.2.orig/.settings/org.eclipse.cdt.core.prefs busybox-1.7.2/.settings/org.eclipse.cdt.core.prefs
+--- busybox-1.7.2.orig/.settings/org.eclipse.cdt.core.prefs	1970-01-01 01:00:00.000000000 +0100
++++ busybox-1.7.2/.settings/org.eclipse.cdt.core.prefs	2007-10-23 10:17:50.000000000 +0200
+@@ -0,0 +1,3 @@
++#Tue Oct 23 10:17:47 GMT+02:00 2007
++eclipse.preferences.version=1
++indexerId=org.eclipse.cdt.core.fastIndexer
+diff -Nru busybox-1.7.2.orig/sysklogd/Config.in busybox-1.7.2/sysklogd/Config.in
+--- busybox-1.7.2.orig/sysklogd/Config.in	2007-09-03 13:48:35.000000000 +0200
++++ busybox-1.7.2/sysklogd/Config.in	2007-10-23 10:23:29.000000000 +0200
+@@ -55,6 +55,13 @@
+ 	  otherwise system logs can eventually fill up your
+ 	  entire filesystem, which may cause your system to
+ 	  break badly.
++	  
++config FEATURE_IPC_SYSLOG_DEBUG
++	bool "Circular buffer support for debug messages"
++	default n
++	depends on FEATURE_IPC_SYSLOG
++	help
++	  2 circular buffers
+ 
+ config FEATURE_IPC_SYSLOG_BUFFER_SIZE
+ 	int "    Circular buffer size in Kbytes (minimum 4KB)"
+diff -Nru busybox-1.7.2.orig/sysklogd/logread.c busybox-1.7.2/sysklogd/logread.c
+--- busybox-1.7.2.orig/sysklogd/logread.c	2007-09-03 13:48:35.000000000 +0200
++++ busybox-1.7.2/sysklogd/logread.c	2007-10-23 10:55:04.000000000 +0200
+@@ -16,7 +16,8 @@
+ 
+ #define DEBUG 0
+ 
+-enum { KEY_ID = 0x414e4547 }; /* "GENA" */
++enum { KEY_ID       = 0x414e4547,   /* "GENA" */
++	   KEY_ID_DEBUG = 0x414e4548 }; /* "GENB" */
+ 
+ static struct shbuf_ds {
+ 	int32_t size;           // size of data - 1
+@@ -59,9 +60,16 @@
+ 	int cur;
+ 	int log_semid; /* ipc semaphore id */
+ 	int log_shmid; /* ipc shared memory id */
+-	smallint follow = getopt32(argv, "f");
+-
+-	log_shmid = shmget(KEY_ID, 0, 0);
++	int opt = getopt32(argv, "fd");
++	smallint follow = opt & 0x1;
++	smallint debug = opt & 0x2;
++
++	if (debug) {
++		log_shmid = shmget(KEY_ID_DEBUG, 0, 0);
++	} else {
++		log_shmid = shmget(KEY_ID, 0, 0);
++	}
++	
+ 	if (log_shmid == -1)
+ 		bb_perror_msg_and_die("can't find syslogd buffer");
+ 
+@@ -70,7 +78,11 @@
+ 	if (shbuf == NULL)
+ 		bb_perror_msg_and_die("can't access syslogd buffer");
+ 
+-	log_semid = semget(KEY_ID, 0, 0);
++	if (debug) {
++		log_semid = semget(KEY_ID_DEBUG, 0, 0);
++	} else {
++		log_semid = semget(KEY_ID, 0, 0);
++	}
+ 	if (log_semid == -1)
+ 		error_exit("can't get access to semaphores for syslogd buffer");
+ 
+diff -Nru busybox-1.7.2.orig/sysklogd/syslogd.c busybox-1.7.2/sysklogd/syslogd.c
+--- busybox-1.7.2.orig/sysklogd/syslogd.c	2007-09-03 13:48:35.000000000 +0200
++++ busybox-1.7.2/sysklogd/syslogd.c	2007-10-23 10:33:27.000000000 +0200
+@@ -78,8 +78,16 @@
+ 	int shm_size;                           \
+ 	struct sembuf SMwup[1];                 \
+ 	struct sembuf SMwdn[3];                 \
++) \
++USE_FEATURE_IPC_SYSLOG_DEBUG( \
++	int shmid_debug; /* ipc shared memory id */   \
++	int s_semid_debug; /* ipc semaphore id */     \
++	int shm_size_debug;                           \
++	struct sembuf SMwup_debug[1];                 \
++	struct sembuf SMwdn_debug[3];                 \
+ )
+ 
++
+ struct init_globals {
+ 	GLOBALS
+ };
+@@ -89,6 +97,9 @@
+ #if ENABLE_FEATURE_IPC_SYSLOG
+ 	struct shbuf_ds *shbuf;
+ #endif
++#if ENABLE_FEATURE_IPC_SYSLOG_DEBUG
++	struct shbuf_ds *shbuf_debug;
++#endif
+ 	time_t last_log_time;
+ 	/* localhost's name */
+ 	char localHostName[64];
+@@ -125,6 +136,14 @@
+ 	.SMwup = { {1, -1, IPC_NOWAIT} },
+ 	.SMwdn = { {0, 0}, {1, 0}, {1, +1} },
+ #endif
++#if ENABLE_FEATURE_IPC_SYSLOG_DEBUG
++	.shmid_debug = -1,
++	.s_semid_debug = -1,
++	.shm_size_debug = ((CONFIG_FEATURE_IPC_SYSLOG_BUFFER_SIZE)*1024), // default shm size
++	.SMwup_debug = { {1, -1, IPC_NOWAIT} },
++	.SMwdn_debug = { {0, 0}, {1, 0}, {1, +1} },
++#endif
++
+ };
+ 
+ #define G (*ptr_to_globals)
+@@ -182,6 +201,7 @@
+ 
+ /* our shared key */
+ #define KEY_ID ((long)0x414e4547) /* "GENA" */
++#define KEY_ID_DEBUG ((long)0x414e4548) /* "GENB" */
+ 
+ static void ipcsyslog_cleanup(void)
+ {
+@@ -194,6 +214,16 @@
+ 	if (G.s_semid != -1) {
+ 		semctl(G.s_semid, 0, IPC_RMID, 0);
+ 	}
++	if (G.shmid_debug != -1) {
++		shmdt(G.shbuf_debug);
++	}
++	if (G.shmid_debug != -1) {
++		shmctl(G.shmid_debug, IPC_RMID, NULL);
++	}
++	if (G.s_semid_debug != -1) {
++		semctl(G.s_semid_debug, 0, IPC_RMID, 0);
++	}
++	
+ }
+ 
+ static void ipcsyslog_init(void)
+@@ -225,6 +255,32 @@
+ 		}
+ 		bb_perror_msg_and_die("semget");
+ 	}
++	
++	/* debug */
++	G.shmid_debug = shmget(KEY_ID_DEBUG, G.shm_size_debug, IPC_CREAT | 0644);
++	if (G.shmid_debug == -1) {
++		bb_perror_msg_and_die("shmget");
++	}
++
++	G.shbuf_debug = shmat(G.shmid_debug, NULL, 0);
++	if (!G.shbuf_debug) {
++		bb_perror_msg_and_die("shmat");
++	}
++
++	memset(G.shbuf_debug, 0, G.shm_size_debug);
++	G.shbuf_debug->size = G.shm_size_debug - offsetof(struct shbuf_ds, data) - 1;
++	/*G.shbuf->tail = 0;*/
++
++	// we'll trust the OS to set initial semval to 0 (let's hope)
++	G.s_semid_debug = semget(KEY_ID_DEBUG, 2, IPC_CREAT | IPC_EXCL | 1023);
++	if (G.s_semid_debug == -1) {
++		if (errno == EEXIST) {
++			G.s_semid_debug = semget(KEY_ID_DEBUG, 2, 0);
++			if (G.s_semid_debug != -1)
++				return;
++		}
++		bb_perror_msg_and_die("semget");
++	}
+ }
+ 
+ /* Write message to shared mem buffer */
+@@ -266,22 +322,68 @@
+ 	if (DEBUG)
+ 		printf("tail:%d\n", G.shbuf->tail);
+ }
++
++/* Write message to shared mem buffer */
++static void log_to_shmem_debug(const char *msg, int len)
++{
++	int old_tail, new_tail;
++
++	if (semop(G.s_semid_debug, G.SMwdn_debug, 3) == -1) {
++		bb_perror_msg_and_die("SMwdn");
++	}
++
++	/* Circular Buffer Algorithm:
++	 * --------------------------
++	 * tail == position where to store next syslog message.
++	 * tail's max value is (shbuf->size - 1)
++	 * Last byte of buffer is never used and remains NUL.
++	 */
++	len++; /* length with NUL included */
++ again:
++	old_tail = G.shbuf_debug->tail;
++	new_tail = old_tail + len;
++	if (new_tail < G.shbuf_debug->size) {
++		/* store message, set new tail */
++		memcpy(G.shbuf_debug->data + old_tail, msg, len);
++		G.shbuf_debug->tail = new_tail;
++	} else {
++		/* k == available buffer space ahead of old tail */
++		int k = G.shbuf_debug->size - old_tail;
++		/* copy what fits to the end of buffer, and repeat */
++		memcpy(G.shbuf_debug->data + old_tail, msg, k);
++		msg += k;
++		len -= k;
++		G.shbuf_debug->tail = 0;
++		goto again;
++	}
++	if (semop(G.s_semid_debug, G.SMwup_debug, 1) == -1) {
++		bb_perror_msg_and_die("SMwup");
++	}
++	if (DEBUG)
++		printf("tail:%d\n", G.shbuf_debug->tail);
++}
++
+ #else
+ void ipcsyslog_cleanup(void);
+ void ipcsyslog_init(void);
+ void log_to_shmem(const char *msg);
++void log_to_shmem_debug(const char *msg);
+ #endif /* FEATURE_IPC_SYSLOG */
+ 
+ 
+ /* Print a message to the log file. */
+-static void log_locally(char *msg)
++static void log_locally(char *msg, int pri)
+ {
+ 	struct flock fl;
+ 	int len = strlen(msg);
+ 
+ #if ENABLE_FEATURE_IPC_SYSLOG
+ 	if ((option_mask32 & OPT_circularlog) && G.shbuf) {
+-		log_to_shmem(msg, len);
++		if (pri == LOG_DEBUG) {
++			log_to_shmem_debug(msg, len);
++		} else {
++			log_to_shmem(msg, len);
++		}
+ 		return;
+ 	}
+ #endif
+@@ -409,7 +511,7 @@
+ 				parse_fac_prio_20(pri, res);
+ 				sprintf(G.printbuf, "%s %s %s %s\n", timestamp, G.localHostName, res, msg);
+ 			}
+-			log_locally(G.printbuf);
++			log_locally(G.printbuf, LOG_PRI(pri));
+ 		}
+ 	}
+ }
+@@ -598,6 +700,7 @@
+ #if ENABLE_FEATURE_IPC_SYSLOG
+ 	if (opt_C) // -Cn
+ 		G.shm_size = xatoul_range(opt_C, 4, INT_MAX/1024) * 1024;
++		G.shm_size_debug = G.shm_size; 
+ #endif
+ 
+ 	/* If they have not specified remote logging, then log locally */

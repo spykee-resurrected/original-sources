@@ -1,0 +1,11 @@
+{
+	global:
+		Nattrav_ErrorString;
+		Nattrav_Init;
+		Nattrav_Open;
+		Nattrav_SetParameter;
+		Nattrav_Connect;
+		Nattrav_Close;
+		Nattrav_Cleanup;
+	local: *;
+};

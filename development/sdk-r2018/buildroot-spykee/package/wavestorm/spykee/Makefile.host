@@ -1,0 +1,28 @@
+# $Id: Makefile 1204 2007-07-02 11:17:13Z bagland $
+
+CROSS_COMPILE=
+CC=$(CROSS_COMPILE)gcc
+LD=$(CROSS_COMPILE)ld
+STRIP=$(CROSS_COMPILE)strip
+AR=$(CROSS_COMPILE)ar
+CP=cp
+
+CFLAGS += -Wall -g 
+
+LDFLAGS = 
+INCLUDES = -I. 
+
+LIBS = 
+
+BIN = joy adc stress
+LIB = 
+
+public_headers=
+headers=$(shell ls *.h)
+dest_headers=$(DESTDIR)/include/
+
+req_joy=joy.o
+req_adc=adc.o
+req_stress=stress.o
+
+include rules.mk

@@ -1,0 +1,7 @@
+{
+  global: 
+    wifi_get_networks;
+    wifi_free_scan;
+  local: *;
+};
+

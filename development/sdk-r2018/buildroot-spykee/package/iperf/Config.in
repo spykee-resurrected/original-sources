@@ -1,0 +1,8 @@
+config BR2_PACKAGE_IPERF
+	bool "iperf"
+	default n
+	help
+		Iperf is a tool to measure maximum TCP bandwidth, allowing the tuning of
+		various parameters and UDP characteristics. Iperf reports bandwidth, delay
+		jitter, datagram loss.
+

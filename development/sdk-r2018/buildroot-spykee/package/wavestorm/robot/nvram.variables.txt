@@ -1,0 +1,39 @@
+
+	Variables nvram et volatiles
+
+
+.nvram	uid = string
+	identifiant local du robot
+
+.nvram	remote-uid = string
+	identifiant global du robot, normalement unique
+
+.nvram	remote-password = string
+	mot de passe global du robot
+
+.nvram	direct-remote = <0|1>
+	autorise la connexion directe à distance
+
+.nvram	connection-brokers = fqdn,[fqdn...]
+	adresses des serveurs de traversée de NAT
+
+.nvram	accounts = <login>:<password>[;...]
+	liste de compte, doit contenir une occurance pour admin
+
+.nvram	volume-factor100 = int
+.nvram	volume-offset100 = int
+	paramètre d'adaptation du volume
+	volume.out = volume-factor100 * volume.in / 100 + volume-offset100
+	volume.in dans [0, 100]
+	volume.out dans [volume-offset100, volume-factor100 + volume-offset100]
+
+.nvram	wireless-fav = <infra|adhoc>:<ssid>:[channel]:<wpa|wep|>:[key][;...]
+	liste de réseau sans fil favoris
+	l'ordre est important
+
+.volatile	wireless-dsc = [<ssid>:<wpa|wep|>:<power>[;...]]
+	liste de réseaux sans fil découvert
+	power en dbm
+
+.volatile	config = [direct-remote=$direct-remote]&[wireless-dsc=$wireless-dsc]&[wireless-fav=$wireless-fav]&[accounts=$accounts]
+	

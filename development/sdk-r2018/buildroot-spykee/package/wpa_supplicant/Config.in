@@ -1,0 +1,5 @@
+config BR2_PACKAGE_WPA_SUPPLICANT
+	bool "wpa supplicant"
+	default n
+	help
+		wpa_supplicant

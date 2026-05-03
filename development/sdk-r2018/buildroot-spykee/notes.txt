@@ -1,0 +1,31 @@
+original:
+
+. bootargs console=ttyS0,38400
+. bootcmd fsload \$(default_load_addr) \$(image_name)\; setenv bootargs \$(bootargs) root=\$(rootdev)\$(partition) ro rootfstype=\$(rootfstype) ethaddr=\$(ethaddr) \;bootm \$(default_load_addr)\;
+. mtdburn
+
+
+modif:
+
+kernel:
+	. erase 1:0-18
+	. tftp 400000 uImage
+	. cp.b 400000 FF800000 ${filesize}
+rootfs:
+	. erase 1:19-63
+	. tftp 400000 rootfs.arm_nofpu.squashfs
+	. cp.b 400000 FF930000 ${filesize}
+
+. bootargs console=ttyS0,38400 root=1f01 rootfstype=squashfs
+. bootcmd bootm FF800000
+
+
+. envoyer des fichiers par le port série:
+
+	. rz
+	. ctrl-c
+	. send /protocol:zmodem file
+
+# marvell cramfs
+setenv bootcmd fsload 0x400000 uImage\; bootm 0x400000
+setenv bootargs console=ttyS0,38400 root=/dev/mtdblock0 rootfstype=cramfs
